@@ -17,9 +17,13 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F2F5F9
 <body>
 <div class="ld">X7 GLOBAL ERP</div>
 <!-- 系统本身在 Google Apps Script 上，数据在 Google Sheet；这个页面只是外壳 -->
-<iframe
+<iframe id="app"
   src="https://script.google.com/macros/s/AKfycbwQBNyHo4huHlQuxdxEqj7bxMVb-gyqDyBY5OaRJma2nJlfFMVI2ItJKqznekUzAkwq/exec"
   allow="geolocation *; clipboard-write"
   title="X7 GLOBAL ERP"></iframe>
+<script>
+/* 扫码打卡：erp.x7travel.com/?go=clock 会把 go=clock 传给系统，登录后直接进打卡页 */
+(function(){var q=location.search.match(/[?&]go=(clock)\b/);if(q){var f=document.getElementById('app');f.src=f.src+'?go='+q[1]}})();
+</script>
 </body>
 </html>
